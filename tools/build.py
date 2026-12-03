@@ -13,8 +13,7 @@ css=''.join(f'  #v_a{i}:checked ~ .stage .rot {{ display:block; -webkit-animatio
 out = (src.replace('/*__THREE__*/', three).replace('/*__ORBIT__*/', orbit)
   .replace('__ANGLE_INPUTS__', inputs).replace('__ANGLE_LABELS__', labels).replace('__ANGLE_CSS__', css)
   .replace('__STRIP__', uri('cap/strip.jpg') if have else blank))
-out=out.replace('__REF__', uri('cap/ref.jpg') if have else blank)
-for k in ['corner','east','yard','top','eve','g','u']:
+for k in ['corner','east','yard','top','g','u']:
     out=out.replace(f'__V_{k}__', uri(f'cap/v_{k}.jpg') if have else blank)
 open(sys.argv[2] if len(sys.argv) > 2 else 'out.html', 'w', encoding='utf-8').write(out)
 print(len(out))

@@ -30,9 +30,6 @@
   #info table { width: 100%; border-collapse: collapse; margin: 6px 0; }
   #info td { padding: 3px 4px; border-bottom: 1px solid #e4e8ec; }
   #info td:last-child { text-align: left; font-weight: 600; white-space: nowrap; }
-  #ref { position: fixed; inset: 60px 8px 150px 8px; display: none; padding: 8px; z-index: 5; text-align: center; overflow: auto; }
-  #ref img { max-width: 100%; max-height: calc(100% - 30px); border-radius: 8px; }
-  #ref div { font-size: 13px; color: #55606b; margin-top: 4px; }
   #info .note { color: #8a4b00; background: #fff4e0; padding: 6px 8px; border-radius: 8px; font-size: 12px; }
   #bar { position: fixed; bottom: 8px; right: 8px; left: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
   .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: center; }
@@ -55,9 +52,9 @@
   .angles span { font-size: 12px; color: #55606b; align-self: center; }
   .fbnote { font-size: 13px; color: #55606b; max-width: 600px; margin: 10px auto; }
   #v_rot:checked ~ .stage .rot, #v_corner:checked ~ .stage .p_corner, #v_east:checked ~ .stage .p_east, #v_yard:checked ~ .stage .p_yard,
-  #v_top:checked ~ .stage .p_top, #v_eve:checked ~ .stage .p_eve, #v_ref:checked ~ .stage .p_ref, #v_g:checked ~ .stage .p_g, #v_u:checked ~ .stage .p_u { display: block; }
+  #v_top:checked ~ .stage .p_top, #v_g:checked ~ .stage .p_g, #v_u:checked ~ .stage .p_u { display: block; }
   #v_rot:checked ~ .tabs .t_rot, #v_corner:checked ~ .tabs .t_corner, #v_east:checked ~ .tabs .t_east, #v_yard:checked ~ .tabs .t_yard,
-  #v_top:checked ~ .tabs .t_top, #v_eve:checked ~ .tabs .t_eve, #v_ref:checked ~ .tabs .t_ref, #v_g:checked ~ .tabs .t_g, #v_u:checked ~ .tabs .t_u { background: #1d2833; color: #fff; border-color: #1d2833; }
+  #v_top:checked ~ .tabs .t_top, #v_g:checked ~ .tabs .t_g, #v_u:checked ~ .tabs .t_u { background: #1d2833; color: #fff; border-color: #1d2833; }
 __ANGLE_CSS__
 </style>
 </head>
@@ -65,14 +62,14 @@ __ANGLE_CSS__
 <div id="fallback">
   <input type="radio" name="v" id="v_rot" checked>
   <input type="radio" name="v" id="v_corner"><input type="radio" name="v" id="v_east"><input type="radio" name="v" id="v_yard">
-  <input type="radio" name="v" id="v_top"><input type="radio" name="v" id="v_eve"><input type="radio" name="v" id="v_ref"><input type="radio" name="v" id="v_g"><input type="radio" name="v" id="v_u">
+  <input type="radio" name="v" id="v_top"><input type="radio" name="v" id="v_g"><input type="radio" name="v" id="v_u">
   __ANGLE_INPUTS__
   <div class="fbh">הדמיה 01 – בית 180 מ״ר</div>
   <div class="stage">
     <div class="pane rot"></div>
     <img class="pane p_corner" alt="" src="__V_corner__"><img class="pane p_east" alt="" src="__V_east__">
     <img class="pane p_yard" alt="" src="__V_yard__"><img class="pane p_top" alt="" src="__V_top__">
-    <img class="pane p_eve" alt="" src="__V_eve__"><img class="pane p_ref" alt="" src="__REF__" style="object-fit:contain;background:#fff"><img class="pane p_g" alt="" src="__V_g__"><img class="pane p_u" alt="" src="__V_u__">
+    <img class="pane p_g" alt="" src="__V_g__"><img class="pane p_u" alt="" src="__V_u__">
   </div>
   <div class="tabs">
     <label for="v_rot" class="t_rot">🔄 סיבוב</label>
@@ -80,8 +77,6 @@ __ANGLE_CSS__
     <label for="v_east" class="t_east">🚪 כניסה (מזרח)</label>
     <label for="v_yard" class="t_yard">🌳 חצר</label>
     <label for="v_top" class="t_top">⬇️ מלמעלה</label>
-    <label for="v_eve" class="t_eve">🌙 ערב</label>
-    <label for="v_ref" class="t_ref">🖼️ השראה</label>
     <label for="v_g" class="t_g">🏠 פנים – קרקע</label>
     <label for="v_u" class="t_u">🛏️ פנים – קומה א׳</label>
   </div>
@@ -94,10 +89,9 @@ __ANGLE_CSS__
 
 <div id="top">
   <div id="title" class="card"><b>הדמיה 01 – בית 180 מ״ר</b><div>דו-משפחתי, חצר בצפון-מזרח · 03/12/2026 · <a href="https://amirya412.github.io/house/">כל ההדמיות</a></div></div>
-  <div style="display:flex;gap:6px;height:fit-content"><button id="refBtn" class="card" style="padding:8px 12px;font-size:13px;border:none;cursor:pointer">🖼️ השראה</button><button id="infoBtn" class="card">ℹ️ נתונים</button></div>
+  <button id="infoBtn" class="card">ℹ️ נתונים</button>
 </div>
 
-<div id="ref" class="card"><img alt="תמונת השראה" src="__REF__"><div>תמונת ההשראה – כך הבית אמור להיראות בערך. לחיצה לסגירה.</div></div>
 <div id="info" class="card">
   <b>נתוני ההדמיה</b>
   <table id="infoTable"></table>
@@ -122,7 +116,6 @@ __ANGLE_CSS__
     <span class="t">שמש:</span>
     <button class="b on" data-season="summer">קיץ</button>
     <button class="b" data-season="winter">חורף</button>
-    <button class="b" id="eveBtn">🌙 ערב</button>
     <input type="range" id="hour" min="6" max="18" step="0.5" value="16">
     <span id="hourLbl" class="t">16:00</span>
   </div>
@@ -155,24 +148,22 @@ var CONFIG = {
     [0, "שירותי אורחים", 0, 2.4, 5, 7, "#c9d7dd"],
     [0, "ממ\"ד / חדר עבודה", 0, 3, 12, 15, "#c8c8c8"],
     [0, "כניסה", 7.2, 10, 12, 15, "#ddd3c3"],
-    [1, "חדר הורים", 4.8, 10, 5, 8.2, "#e3d2c6"],
-    [1, "חדר ארונות", 2.4, 4.8, 5, 8.2, "#d8cbbf"],
-    [1, "מקלחת הורים", 0, 2.4, 5, 7, "#c9d7dd"],
+    [1, "חדר הורים", 4.8, 10, 5, 8.8, "#e3d2c6"],
+    [1, "מקלחת הורים", 2.4, 4.8, 5, 7.2, "#c9d7dd"],
+    [1, "ארונות", 2.4, 4.8, 7.2, 8.8, "#d8cbbf"],
+    [1, "אמבטיה", 0, 2.4, 5, 7, "#c9d7dd"],
     [1, "מדרגות", 0, 2.4, 7, 12, "#cfc8bd"],
-    [1, "מסדרון", 2.4, 7.4, 8.2, 9.6, "#ddd3c3"],
-    [1, "", 2.4, 3.6, 9.6, 13, "#ddd3c3"],
-    [1, "", 0, 2.4, 12, 13, "#ddd3c3"],
-    [1, "אמבטיה", 7.4, 10, 8.2, 9.6, "#c9d7dd"],
-    [1, "חדר ילד 1", 3.6, 6.8, 9.6, 13, "#d6dfc8"],
-    [1, "חדר ילד 2", 6.8, 10, 9.6, 13, "#e4d9b8"]
+    [1, "מסדרון", 2.4, 4, 8.8, 13, "#ddd3c3"],
+    [1, "חדר ילד 1", 4, 7, 8.8, 13, "#d6dfc8"],
+    [1, "חדר ילד 2", 7, 10, 8.8, 13, "#e4d9b8"],
+    [1, "", 0, 2.4, 12, 13, "#ddd3c3"]
   ],
   partitions: [ // floor, x0, z0, x1, z1, thickness
     [0, 0, 7, 2.4, 7, 0.1], [0, 2.4, 5, 2.4, 7, 0.1],
     [0, 0, 12, 3, 12, 0.3], [0, 3, 12, 3, 15, 0.3],
     [0, 7.2, 13.4, 7.2, 15, 0.1], [0, 8.8, 12, 10, 12, 0.1],
-    [1, 0, 7, 2.4, 7, 0.1], [1, 2.4, 5, 2.4, 7, 0.1], [1, 4.8, 5, 4.8, 7.2, 0.1],
-    [1, 2.4, 8.2, 10, 8.2, 0.1], [1, 7.4, 8.2, 7.4, 9.6, 0.1], [1, 3.6, 9.6, 10, 9.6, 0.1],
-    [1, 3.6, 9.6, 3.6, 13, 0.1], [1, 6.8, 9.6, 6.8, 13, 0.1]
+    [1, 2.4, 8.8, 10, 8.8, 0.1], [1, 4.8, 5, 4.8, 8.8, 0.1], [1, 2.4, 7.2, 4.8, 7.2, 0.1],
+    [1, 2.4, 5, 2.4, 8.8, 0.1], [1, 0, 7, 2.4, 7, 0.1], [1, 4, 8.8, 4, 13, 0.1], [1, 7, 8.8, 7, 13, 0.1]
   ]
 };
 
@@ -232,7 +223,7 @@ var mat = {
   slab: HM("#e6e3dc"), part: HM("#fbfaf7"), concrete: HM("#c9c6bf"),
   rail: HM("#a9c7d6", { transparent: true, opacity: 0.35, roughness: 0.05 }),
   pv: HM("#1d2a3a", { roughness: 0.3, metalness: 0.5 }),
-  paving: M("#d8d2c6"), drive: M("#c4c0b8"), soil: M("#9a917e"), rock: M("#b8ae9c"), lawn: M("#7fa65a"), deck: M("#a87b54"), gravel: M("#c9c1b0"),
+  paving: M("#d8d2c6"), lawn: M("#7fa65a"), deck: M("#a87b54"), gravel: M("#c9c1b0"),
   asphalt: M("#5d6166"), walk: M("#b9b6b0"), sand: M("#d9ccb0"),
   fence: M("#f1efea"), gate: M("#33373c", { roughness: 0.5 }), neighbor: M("#cdcbc6"),
   trunk: M("#6b5741"), olive: M("#7d8f5e", { roughness: 1 }), plant: M("#5f8a46"),
@@ -306,41 +297,34 @@ plotMesh.rotation.x = -Math.PI / 2; plotMesh.position.y = 0.005; plotMesh.receiv
 // yard (NE)
 flat(S, mat.lawn, 0.1, P.W - 0.1, 0.1, G.z0, 0.012);
 box(S, mat.deck, 2.4, G.x1, 0, 0.15, 1.8, G.z0, true);
-// side strip (SE) + path from the east gate
-flat(S, mat.gravel, G.x1, P.W - 0.1, G.z0, P.D - P.R, 0.011);
-box(S, mat.plant, P.W - 0.85, P.W - 0.15, 0, 0.45, G.z0 + 0.6, 12.4);
-flat(S, mat.walk, G.x1, P.W, 12.6, 14.4, 0.014);
-// driveway – open to the street (cars enter here)
-flat(S, mat.drive, 0, P.W - P.R, G.z1, P.D, 0.013);
-flat(S, mat.drive, 0, 10.3, G.z1 - 0.01, G.z1 + 0.9, 0.0135);
+// side strip planting (SE)
+flat(S, mat.gravel, G.x1, P.W - 0.1, G.z0, G.z1, 0.011);
+box(S, mat.plant, P.W - 0.85, P.W - 0.15, 0, 0.45, G.z0 + 0.5, G.z1 - 0.3);
+// path to front door
+flat(S, mat.walk, G.x1, P.W, 12.5, 13.9, 0.014);              // שביל מהשער המזרחי
+
 // pergola over deck
 [[2.6, 1.9], [G.x1 - 0.2, 1.9]].forEach(function (p) { box(S, mat.pergola, p[0] - 0.08, p[0] + 0.08, 0, 2.85, p[1] - 0.08, p[1] + 0.08); });
 box(S, mat.pergola, 2.5, G.x1 - 0.1, 2.75, 2.95, 1.8, 2.0);
 for (var px = 2.7; px < G.x1 - 0.2; px += 0.35) box(S, mat.pergola, px, px + 0.06, 2.95, 3.1, 1.8, G.z0);
 
-// fences & boundary walls – straight, sharp corner (no round wall)
-seg(S, mat.fence, 0, 0, P.W, 0, 0, 1.8, 0.25);                 // גבול צפון-מזרחי
-seg(S, mat.fence, P.W, 0, P.W, 5.5, 0, 1.8, 0.25);             // מול החצר – גבוה
-seg(S, mat.fence, P.W, 5.5, P.W, 12.6, 0, 1.4, 0.25);
-for (var gb = 0.12; gb < 1.6; gb += 0.16) box(S, mat.gate, P.W - 0.05, P.W + 0.05, gb, gb + 0.11, 12.6, 14.4); // שער כניסה – פסים אופקיים
-seg(S, mat.fence, P.W, 14.4, P.W, P.D - P.R, 0, 1.4, 0.25);
-seg(S, mat.fence, P.W, P.D - P.R, 10.3, P.D - P.R, 0, 1.4, 0.25); // פינה חדה, חוזר לכיוון הבית
-// corner planter (rocks + olive) – the rounded plot corner stays open/planted
-var cp = new THREE.Shape();
-cp.moveTo(10.3, -(P.D - P.R + 0.15)); cp.lineTo(P.W, -(P.D - P.R + 0.15));
-cp.absarc(P.W - P.R, -(P.D - P.R), P.R, 0, -Math.PI / 2, true); cp.lineTo(10.3, -P.D); cp.lineTo(10.3, -(P.D - P.R + 0.15));
-var cpm = new THREE.Mesh(new THREE.ExtrudeGeometry(cp, { depth: 0.25, bevelEnabled: false, curveSegments: 20 }), mat.soil);
-cpm.rotation.x = -Math.PI / 2; cpm.receiveShadow = true; S.add(cpm);
-[[10.9, 18.6, 0.35], [11.6, 17.9, 0.28], [12.4, 16.4, 0.3], [10.8, 16.4, 0.22], [12.0, 18.9, 0.2]].forEach(function (r) {
-  var rk = new THREE.Mesh(new THREE.DodecahedronGeometry(r[2], 0), mat.rock); rk.position.set(r[0], 0.3, r[1]); rk.castShadow = true; S.add(rk);
-});
-[[12.6, 17.4], [10.6, 17.5], [11.3, 15.6], [12.9, 15.7], [10.6, 19.3]].forEach(function (p) {
-  var b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.28, 0), mat.plant); b.position.set(p[0], 0.4, p[1]); b.scale.y = 0.6; S.add(b);
-});
+// fences & boundary walls
+seg(S, mat.fence, 0, 0, P.W, 0, 0, 1.8, 0.2);                 // גבול צפון-מזרחי
+seg(S, mat.fence, P.W, 0, P.W, 5.5, 0, 1.8, 0.2);             // צד דרום-מזרח מול החצר – גבוה
+seg(S, mat.fence, P.W, 5.5, P.W, 12.5, 0, 1.3, 0.2);          // צד דרום-מזרח – נמוך
+seg(S, mat.gate, P.W, 12.5, P.W, 13.9, 0, 1.5, 0.08);          // שער כניסה (מזרח)
+seg(S, mat.fence, P.W, 13.9, P.W, P.D - P.R, 0, 1.3, 0.2);
+var arcPts = [];
+for (var i = 0; i <= 10; i++) { var a = (Math.PI / 2) * (i / 10); arcPts.push([P.W - P.R + P.R * Math.cos(a), P.D - P.R + P.R * Math.sin(a)]); }
+for (i = 0; i < arcPts.length - 1; i++) seg(S, mat.fence, arcPts[i][0], arcPts[i][1], arcPts[i + 1][0], arcPts[i + 1][1], 0, 1.3, 0.2);
+// front (SW) with gates
+seg(S, mat.fence, P.W - P.R, P.D, 6.0, P.D, 0, 1.3, 0.2);
+seg(S, mat.fence, 0.3, P.D, 0, P.D, 0, 1.3, 0.2);
+seg(S, mat.gate, 0.3, P.D, 6.0, P.D, 0, 1.5, 0.08);           // שער חניה (2 רכבים)
 // shared line: fence + neighbor's house wall only
 seg(S, mat.fence, 0, 0, 0, CONFIG.neighborWall.z0, 0, 1.8, 0.2);
 seg(S, mat.neighbor, -0.1, CONFIG.neighborWall.z0, -0.1, CONFIG.neighborWall.z1, 0, CONFIG.neighborWall.h, 0.2);
-seg(S, mat.fence, 0, CONFIG.neighborWall.z1, 0, P.D, 0, 1.0, 0.2);
+seg(S, mat.fence, 0, CONFIG.neighborWall.z1, 0, P.D, 0, 1.3, 0.2);
 
 // olive trees
 function olive(x, z, s) {
@@ -352,10 +336,10 @@ function olive(x, z, s) {
     c.position.set(x + b[0] * s, b[1] * s, z + b[2] * s); c.castShadow = true; S.add(c);
   });
 }
-olive(11.6, 17.0, 1.0); olive(12.2, 14.0, 0.8); olive(11.6, 2.2, 1.1); olive(1.3, 1.8, 0.9);
+olive(8.9, 17.8); olive(11.0, 16.2, 0.9); olive(11.6, 2.2, 1.1); olive(1.3, 1.8, 0.9);
 
 // car for scale
-[0.6, 3.1].forEach(function (cx) {
+[0.6, 3.4].forEach(function (cx) {
   box(S, mat.car, cx, cx + 1.85, 0.3, 1.05, 15.3, 19.4);
   box(S, mat.car, cx + 0.15, cx + 1.7, 1.05, 1.5, 16.3, 18.5);
 });
@@ -368,8 +352,7 @@ label("כביש", 4, 0.3, P.D + 5.6, "ctx");
 label("כביש", P.W + 5.6, 0.3, 6, "ctx");
 label("חצר", 6.5, 0.4, 1.1, "ctx");
 label("2 חניות", 3.1, 2.0, 17.4, "ctx");
-label("כניסה", P.W + 0.4, 2.0, 13.5, "ctx");
-label("כניסת רכבים", 4.2, 0.4, P.D + 0.6, "ctx");
+label("כניסה", P.W + 0.4, 1.9, 13.2, "ctx");
 
 // compass – צפון בין צפון-מזרח (-z) לצפון-מערב (-x)
 var N = new THREE.Vector3(-1, 0, -1).normalize(), E = new THREE.Vector3(1, 0, -1).normalize();
@@ -408,95 +391,52 @@ function bandRing(grp, f, y0, y1, o) {
   box(grp, mat.band, f.x1, f.x1 + o, y0, y1, f.z0, f.z1);
 }
 
-// wall lights (up/down washers like the illustration)
-var glowTex = (function () {
-  var c = document.createElement("canvas"); c.width = 64; c.height = 128; var x = c.getContext("2d");
-  var gr = x.createRadialGradient(32, 64, 2, 32, 64, 60); gr.addColorStop(0, "rgba(255,214,150,1)"); gr.addColorStop(1, "rgba(255,190,120,0)");
-  x.fillStyle = gr; x.scale(1, 1); x.fillRect(0, 0, 64, 128); return new THREE.CanvasTexture(c);
-})();
-var glowMat = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.12 });
-glowMat.clippingPlanes = [clipPlane];
-var lampMat = HM("#2a2d31"), lampOn = new THREE.MeshBasicMaterial({ color: "#ffd9a0" });
-function lamp(grp, face, x, y, z) {   // face: "SE" (x+) or "SW" (z+)
-  var fx = face === "SE", d = 0.07;
-  box(grp, lampMat, fx ? x : x - 0.06, fx ? x + d : x + 0.06, y - 0.09, y + 0.09, fx ? z - 0.06 : z, fx ? z + 0.06 : z + d, true);
-  var p = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 1.9), glowMat);
-  p.position.set(fx ? x + 0.015 : x, y, fx ? z : z + 0.015); p.rotation.y = fx ? Math.PI / 2 : 0; grp.add(p);
-}
-function downlight(grp, x, y, z) {
-  var d = new THREE.Mesh(new THREE.CircleGeometry(0.06, 10), lampOn); d.rotation.x = Math.PI / 2; d.position.set(x, y - 0.005, z); grp.add(d);
-}
-
 // --- ground floor ---
 var g = groups.g;
 box(g, mat.concrete, G.x0, G.x1, 0, B, G.z0, G.z1);                  // מסד
 shell(g, G, B, Y1);
 box(g, mat.slab, G.x0, G.x1, Y1 - 0.3, Y1, G.z0, G.z1);              // תקרה
-// thick dark band = cantilevered slab wrapping the corner (SE + SW sides)
-var OV = 0.9;
-box(g, mat.band, G.x0, G.x1 + OV, Y1 - 0.5, Y1 + 0.05, G.z0 - 0.14, G.z1 + OV);
-for (var dl = 6; dl < 15.5; dl += 1.5) downlight(g, G.x1 + OV / 2, Y1 - 0.5, dl);
-for (dl = 1; dl < 10.5; dl += 1.5) downlight(g, dl, Y1 - 0.5, G.z1 + OV / 2);
-// NE (yard)
-win(g, G, "NE", 3.0, 9.6, B, B + 2.6);
-// SE facade (right in the illustration), from the corner: pillar · door · wood panel · white · big window · white
-win(g, G, "SE", 13.1, 14.1, B, B + 2.45, mat.door);                // דלת כניסה
-win(g, G, "SE", 12.55, 12.95, B, B + 2.45);                        // חלון צר ליד הדלת
-slats(g, "SE", G, 11.0, 12.4, B, Y1 - 0.5);
-win(g, G, "SE", 6.4, 9.6, B, B + 2.6);                             // ויטרינה סלון/אוכל
-lamp(g, "SE", G.x1 + 0.04, B + 1.9, 14.65); lamp(g, "SE", G.x1 + 0.04, B + 1.9, 10.4); lamp(g, "SE", G.x1 + 0.04, B + 1.9, 5.7);
-box(g, mat.concrete, G.x1, G.x1 + 0.8, 0, 0.15, 12.6, 14.4);       // מדרגה
-// SW facade (left in the illustration): pillar · wood panel · big window · ממ"ד window
-slats(g, "SW", G, 7.8, 9.2, B, Y1 - 0.5);
-win(g, G, "SW", 3.9, 7.5, B, B + 2.6);                             // מטבח
-win(g, G, "SW", 0.9, 2.1, B + 1.1, B + 2.1);                       // ממ"ד
-lamp(g, "SW", 9.65, B + 1.9, G.z1 + 0.04); lamp(g, "SW", 3.2, B + 1.9, G.z1 + 0.04);
-// boundary-wall lights
-[[3, 1.0], [8, 1.0], [10.5, 1.0]].forEach(function (p) { lamp(S, "SE", P.W + 0.13, p[1], p[0]); });
-lamp(S, "SW", 11.6, 1.0, P.D - P.R + 0.13);
-// terrace glass rail on the band edge (corner terrace)
-box(g, mat.rail, 0.25, G.x1 + OV, Y1 + 0.05, Y1 + 1.1, G.z1 + OV - 0.06, G.z1 + OV);
-box(g, mat.rail, G.x1 + OV - 0.06, G.x1 + OV, Y1 + 0.05, Y1 + 1.1, U.z1, G.z1 + OV);
-box(g, mat.rail, G.x1 + OV - 0.06, G.x1 + OV, Y1 + 0.05, Y1 + 1.1, U.z0 + 0.2, U.z1 - 5.2);
+bandRing(g, G, Y1 - 0.45, Y1 + 0.05, 0.14);
+win(g, G, "NE", 3.0, 9.6, B, B + 2.6);         // ויטרינה לחצר
+win(g, G, "SE", 5.6, 8.6, B, B + 2.5);         // סלון
+win(g, G, "SE", 9.8, 11.7, B, B + 2.5);        // פינת אוכל
+win(g, G, "SE", 12.6, 13.7, B, B + 2.4, mat.door); // דלת כניסה (מזרח)
+slats(g, "SE", G, 13.85, 14.75, B, Y1 - 0.45);
+box(g, mat.band, G.x1, G.x1 + 1.3, B + 2.75, B + 2.95, 12.2, 14.1);  // גגון מעל הכניסה
+box(g, mat.concrete, G.x1, G.x1 + 0.8, 0, 0.15, 12.5, 13.8);        // מדרגה
+win(g, G, "SW", 3.8, 6.4, B + 1.0, B + 2.2);   // מטבח לרחוב
+win(g, G, "SW", 7.8, 9.4, B + 1.2, B + 2.2);   // כניסה
+win(g, G, "SW", 0.9, 2.1, B + 1.1, B + 2.1);   // ממ"ד
+// upper-floor terrace rail (on ground roof, front)
+box(g, mat.rail, 0.3, G.x1, Y1 + 0.05, Y1 + 1.1, G.z1 - 0.05, G.z1 + 0.02);
+box(g, mat.rail, G.x1 - 0.02, G.x1 + 0.05, Y1 + 0.05, Y1 + 1.1, U.z1, G.z1);
 
 // --- upper floor ---
 var u = groups.u;
 shell(u, U, Y1, Y2);
 box(u, mat.slab, U.x0, U.x1, Y2 - 0.3, Y2, U.z0, U.z1);
-// white parapet
-box(u, mat.plaster, U.x0, U.x1, Y2, Y2 + 0.4, U.z0, U.z0 + 0.2); box(u, mat.plaster, U.x0, U.x1, Y2, Y2 + 0.4, U.z1 - 0.2, U.z1);
-box(u, mat.plaster, U.x1 - 0.2, U.x1, Y2, Y2 + 0.4, U.z0, U.z1); box(u, mat.plaster, U.x0, U.x0 + 0.2, Y2, Y2 + 0.4, U.z0, U.z1);
-// NE (yard)
-win(u, U, "NE", 5.6, 9.4, Y1 + 0.1, Y1 + 2.5);   // חדר הורים
-win(u, U, "NE", 3.0, 4.2, Y1 + 1.5, Y1 + 2.2);   // ארונות
-win(u, U, "NE", 0.7, 1.8, Y1 + 1.5, Y1 + 2.2);   // מקלחת הורים
-// SE facade upper: big window · tall wood panel · window
-win(u, U, "SE", 5.5, 7.9, Y1 + 0.15, Y1 + 2.6);  // חדר הורים
-slats(u, "SE", U, 8.3, 9.7, Y1 + 0.05, Y2 + 0.4);
-win(u, U, "SE", 10.4, 12.4, Y1 + 0.15, Y1 + 2.6); // ילד 2
-lamp(u, "SE", U.x1 + 0.04, Y1 + 2.0, 12.75); lamp(u, "SE", U.x1 + 0.04, Y1 + 2.0, 5.25);
-// SW wall behind the corner terrace – fully clad in wood-look aluminum, with glass doors
-win(u, U, "SW", 4.1, 6.3, Y1 + 0.1, Y1 + 2.55);  // ילד 1 → מרפסת
-win(u, U, "SW", 7.3, 9.5, Y1 + 0.1, Y1 + 2.55);  // ילד 2 → מרפסת
-win(u, U, "SW", 2.6, 3.4, Y1 + 0.1, Y1 + 2.4);   // מסדרון → מרפסת
-slats(u, "SW", U, 0.25, 2.55, Y1 + 0.05, Y2 - 0.15);
-slats(u, "SW", U, 3.45, 4.05, Y1 + 0.05, Y2 - 0.15);
-slats(u, "SW", U, 6.35, 7.25, Y1 + 0.05, Y2 - 0.15);
-slats(u, "SW", U, 9.55, 10.0, Y1 + 0.05, Y2 - 0.15);
-// dark frame around the terrace (roof + two side fins), with downlights
-var FX0 = 2.9;
-box(u, mat.band, FX0, U.x1 + OV, Y2 - 0.2, Y2 + 0.4, U.z1, G.z1 + OV);
-box(u, mat.band, FX0, FX0 + 0.3, Y1 + 0.05, Y2 - 0.2, U.z1, G.z1 + OV);
-box(u, mat.band, U.x1 + OV - 0.3, U.x1 + OV, Y1 + 1.1, Y2 - 0.2, U.z1, G.z1 + OV);
-box(u, mat.woodBack, FX0, U.x1 + OV, Y2 - 0.22, Y2 - 0.2, U.z1, G.z1 + OV, true); // תקרת עץ
-for (dl = 3.8; dl < 10.5; dl += 1.4) downlight(u, dl, Y2 - 0.225, 14.4);
+bandRing(u, U, Y2 - 0.1, Y2 + 0.45, 0.14);
+box(u, mat.band, U.x0, U.x0 + 0.25, Y2, Y2 + 0.45, U.z0, U.z1); // מעקה גג לצד השכן
+win(u, U, "NE", 5.6, 9.4, Y1 + 0.1, Y1 + 2.5);   // חדר הורים לחצר
+box(u, mat.rail, 5.5, 9.5, Y1 + 0.1, Y1 + 1.1, U.z0 - 0.12, U.z0 - 0.08);
+win(u, U, "NE", 3.0, 4.2, Y1 + 1.5, Y1 + 2.2);   // מקלחת
+win(u, U, "NE", 0.7, 1.8, Y1 + 1.5, Y1 + 2.2);   // אמבטיה
+win(u, U, "SE", 6.0, 8.0, Y1 + 0.9, Y1 + 2.3);   // חדר הורים
+win(u, U, "SE", 10.0, 12.0, Y1 + 0.9, Y1 + 2.3); // ילד 2
+slats(u, "SE", U, 8.95, 9.85, Y1 - 0.45, Y2 - 0.1);
+win(u, U, "SW", 4.5, 6.5, Y1 + 0.1, Y1 + 2.5);   // ילד 1 → מרפסת
+win(u, U, "SW", 7.5, 9.5, Y1 + 0.1, Y1 + 2.5);   // ילד 2 → מרפסת
+win(u, U, "SW", 2.7, 3.7, Y1 + 0.1, Y1 + 2.4);   // יציאה מהמסדרון (מאחורי הרפפות)
+// חיפוי אלומיניום בדמוי עץ – חזית קומה א' לכיוון החניה
+slats(u, "SW", U, 0.3, 4.35, Y1 - 0.45, Y2 - 0.1);
+slats(u, "SW", U, 6.6, 7.4, Y1 - 0.45, Y2 - 0.1);
+slats(u, "SW", U, 9.6, 10.0, Y1 - 0.45, Y2 - 0.1);
+box(u, mat.wood, U.x0, U.x1 + 0.14, Y2 - 0.12, Y2 - 0.08, U.z1, U.z1 + 0.14);
 // roof PV
 for (var pv = 0; pv < 4; pv++) {
-  var m1 = box(u, mat.pv, 2.4 + pv * 1.7, 3.9 + pv * 1.7, Y2 + 0.25, Y2 + 0.32, 6.5, 9.5);
+  var m1 = box(u, mat.pv, 3 + pv * 1.7, 4.5 + pv * 1.7, Y2 + 0.25, Y2 + 0.32, 7, 10);
   m1.rotation.x = -0.15;
 }
-// stair railing upstairs
-box(groups.uIn, mat.rail, 2.35, 2.45, Y1, Y1 + 1.0, 7, 12);
 
 // --- interiors (floors + partitions + labels) ---
 CONFIG.rooms.forEach(function (r) {
@@ -574,7 +514,6 @@ function updateSun() {
   dir.y = Math.sin(altC);
   sun.position.copy(sun.target.position).addScaledVector(dir.normalize(), 60);
   sun.intensity = alt > 0 ? 0.4 + 0.65 * Math.min(1, alt / 0.6) : 0.1;
-  if (typeof evening !== "undefined" && evening) sun.intensity = 0.12;
   var hh = Math.floor(hour), mm = hour % 1 ? "30" : "00";
   document.getElementById("hourLbl").textContent = (hh < 10 ? "0" : "") + hh + ":" + mm;
 }
@@ -616,20 +555,6 @@ document.querySelectorAll("[data-season]").forEach(function (b) {
 document.getElementById("hour").oninput = function () { hour = parseFloat(this.value); updateSun(); };
 var dimBtn = document.getElementById("dimBtn");
 dimBtn.onclick = function () { dimOn = !dimOn; groups.dims.visible = dimOn; dimBtn.classList.toggle("on", dimOn); };
-var refEl = document.getElementById("ref");
-document.getElementById("refBtn").onclick = function () { refEl.style.display = refEl.style.display === "block" ? "none" : "block"; };
-refEl.onclick = function () { refEl.style.display = "none"; };
-var evening = false, eveBtn = document.getElementById("eveBtn");
-function setEvening(on) {
-  evening = on; eveBtn.classList.toggle("on", on);
-  var sky = on ? "#6d8dbd" : "#cfe2f3";
-  scene.background = new THREE.Color(sky); scene.fog.color = new THREE.Color(sky);
-  hemi.intensity = on ? 0.42 : 0.7;
-  glowMat.opacity = on ? 0.95 : 0.12;
-  mat.glass.emissive = new THREE.Color(on ? "#4a3418" : "#000000");
-  updateSun();
-}
-eveBtn.onclick = function () { setEvening(!evening); };
 var infoOpen = false;
 document.getElementById("infoBtn").onclick = function () { infoOpen = !infoOpen; document.getElementById("info").style.display = infoOpen ? "block" : "none"; };
 
@@ -668,7 +593,7 @@ function loop(t) {
 }
 requestAnimationFrame(loop);
 window.__ready = true;
-window.__api = { eve: function (v) { setEvening(v); }, dims: function (v) { groups.dims.visible = v; }, orbit: function (deg, r, hgt) {
+window.__api = { dims: function (v) { groups.dims.visible = v; }, orbit: function (deg, r, hgt) {
     var a = deg * Math.PI / 180, c = [6.5, 2.6, 10];
     controls.target.fromArray(c); camera.position.set(c[0] + r * Math.sin(a), hgt, c[2] + r * Math.cos(a)); controls.update();
   }, set: function (pos, tgt) { controls.target.fromArray(tgt); camera.position.fromArray(pos); controls.update(); fly = null; },
